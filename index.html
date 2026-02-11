@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Hearts Day</title>
+
+<!-- Romantic Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Glass Card */
+.card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    padding: 60px 80px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(255, 0, 100, 0.3);
+    position: relative;
+}
+
+/* Main Text */
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 70px;
+    color: white;
+    margin: 0;
+    text-shadow: 0 0 15px rgba(255,255,255,0.8);
+}
+
+p {
+    color: white;
+    font-size: 18px;
+    margin-top: 15px;
+    letter-spacing: 2px;
+}
+
+/* Flowers */
+.flower {
+    position: absolute;
+    font-size: 50px;
+    animation: floatFlower 6s ease-in-out infinite;
+}
+
+.flower1 { top: -20px; left: -20px; }
+.flower2 { bottom: -20px; right: -20px; }
+
+@keyframes floatFlower {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Floating Hearts */
+.heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #ff4d6d;
+    transform: rotate(45deg);
+    animation: float 8s linear infinite;
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #ff4d6d;
+    border-radius: 50%;
+}
+
+.heart::before {
+    top: -10px;
+    left: 0;
+}
+
+.heart::after {
+    left: -10px;
+    top: 0;
+}
+
+@keyframes float {
+    0% {
+        bottom: -10%;
+        opacity: 1;
+        transform: translateX(0) rotate(45deg);
+    }
+    100% {
+        bottom: 110%;
+        opacity: 0;
+        transform: translateX(100px) rotate(45deg);
+    }
+}
+
+/* Sparkles */
+.sparkle {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: white;
+    border-radius: 50%;
+    animation: sparkle 4s infinite ease-in-out;
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: 0; transform: scale(0.5); }
+    50% { opacity: 1; transform: scale(1.5); }
+}
+
+</style>
+</head>
+<body>
+
+<div class="card">
+    <div class="flower flower1">🌸</div>
+    <div class="flower flower2">🌹</div>
+    <h1>Happy Hearts Day 💖</h1>
+    <p>With love, warmth, and endless affection</p>
+</div>
+
+<script>
+// Generate floating hearts
+for (let i = 0; i < 25; i++) {
+    let heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 5 + 5) + "s";
+    heart.style.opacity = Math.random();
+    document.body.appendChild(heart);
+}
+
+// Generate sparkles
+for (let i = 0; i < 40; i++) {
+    let sparkle = document.createElement("div");
+    sparkle.classList.add("sparkle");
+    sparkle.style.top = Math.random() * 100 + "vh";
+    sparkle.style.left = Math.random() * 100 + "vw";
+    sparkle.style.animationDelay = Math.random() * 4 + "s";
+    document.body.appendChild(sparkle);
+}
+</script>
+
+</body>
+</html>
